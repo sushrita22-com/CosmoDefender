@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Watch | Interstellar Monitoring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #f43f5e;
+        }
+        body {
+            margin: 0;
+            background: #020617;
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #818cf8, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 4s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-20%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(50px);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center bg-gradient-to-b from-slate-950/80 to-transparent">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/40">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3a1 1 0 10-2 0 1 1 0 002 0zM4.5 8.5a1 1 0 11-2 0 1 1 0 012 0zM21.5 15.5a1 1 0 11-2 0 1 1 0 012 0zM16 7a1 1 0 10-2 0 1 1 0 002 0zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <span class="font-orbitron text-xl font-bold tracking-tighter">COSMIC<span class="text-indigo-500">WATCH</span></span>
+        </div>
+        
+        <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-400">
+            <a href="#" class="hover:text-white transition">Monitoring</a>
+            <a href="#" class="hover:text-white transition">3D Orrery</a>
+            <a href="#" class="hover:text-white transition">Risk Engine</a>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <a href="login.html" class="hidden md:block text-sm font-bold text-slate-400 hover:text-white transition">Login</a>
+            <button onclick="window.location.href='register.html'" class="px-6 py-2 bg-indigo-600 text-white rounded-full font-bold hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-500/20">
+                Register
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center px-8 md:px-24 pt-20">
+        <div class="hero-glow"></div>
+        
+        <div class="max-w-3xl space-y-8 z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 text-xs font-bold uppercase tracking-widest">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                </span>
+                Live NASA Feed Active
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-orbitron font-bold leading-tight">
+                Defend Our <br>
+                <span class="text-gradient">Blue Marble.</span>
+            </h1>
+            
+            <p class="text-lg text-slate-400 max-w-xl leading-relaxed">
+                The most advanced Near-Earth Object tracker. Combining real-time orbital mechanics with a high-fidelity risk analysis engine to keep humanity one step ahead of the void.
+            </p>
+
+            <div class="flex flex-wrap gap-4">
+                <button onclick="window.location.href='register.html'" class="px-8 py-4 bg-white text-slate-950 rounded-2xl font-bold flex items-center gap-3 hover:bg-indigo-500 hover:text-white transition-all shadow-2xl shadow-white/5">
+                    Initialize Account
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                    </svg>
+                </button>
+                <button onclick="window.location.href='dashboard.html'" class="px-8 py-4 glass font-bold hover:bg-white/10 transition">
+                    Guest Dashboard
+                </button>
+            </div>
+        </div>
+
+        <div class="hidden lg:block absolute right-24 top-1/2 -translate-y-1/2 w-[500px] h-[500px] floating">
+            <div class="glass w-full h-full rounded-full overflow-hidden relative border-none shadow-[0_0_100px_rgba(99,102,241,0.2)]">
+                <div id="hero-earth-container" class="w-full h-full scale-125"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="px-8 md:px-24 py-12">
+        <div class="glass p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center border-r border-white/5">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Tracked NEOs</p>
+                <h3 class="text-3xl font-orbitron font-bold">1,284,092</h3>
+            </div>
+            <div class="text-center border-r border-white/5">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Hazardous Objects</p>
+                <h3 class="text-3xl font-orbitron font-bold text-rose-500">2,341</h3>
+            </div>
+            <div class="text-center border-r border-white/5">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Data Points/Sec</p>
+                <h3 class="text-3xl font-orbitron font-bold">4.8k</h3>
+            </div>
+            <div class="text-center">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Alert Nodes</p>
+                <h3 class="text-3xl font-orbitron font-bold">Global</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SCENE 1: STARFIELD BACKGROUND ---
+        const canvas = document.getElementById('bg-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 1;
+
+        const starGeo = new THREE.BufferGeometry();
+        const starCount = 5000;
+        const posArr = new Float32Array(starCount * 3);
+        for(let i=0; i<starCount*3; i++) posArr[i] = (Math.random() - 0.5) * 10;
+        starGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        const starMat = new THREE.PointsMaterial({ size: 0.005, color: 0xffffff });
+        const stars = new THREE.Points(starGeo, starMat);
+        scene.add(stars);
+
+        // --- SCENE 2: HERO EARTH ---
+        const heroScene = new THREE.Scene();
+        const heroCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+        heroCamera.position.z = 2;
+        const heroRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        heroRenderer.setSize(500, 500);
+        document.getElementById('hero-earth-container').appendChild(heroRenderer.domElement);
+
+        const earthGeo = new THREE.SphereGeometry(1, 64, 64);
+        const earthMat = new THREE.MeshPhongMaterial({
+            color: 0x4f46e5,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.4
+        });
+        const earthMesh = new THREE.Mesh(earthGeo, earthMat);
+        heroScene.add(earthMesh);
+
+        const innerGeo = new THREE.SphereGeometry(0.9, 32, 32);
+        const innerMat = new THREE.MeshBasicMaterial({ color: 0x818cf8, wireframe: false, transparent: true, opacity: 0.1 });
+        heroScene.add(new THREE.Mesh(innerGeo, innerMat));
+
+        const light = new THREE.PointLight(0xffffff, 1);
+        light.position.set(5, 5, 5);
+        heroScene.add(light);
+        heroScene.add(new THREE.AmbientLight(0x404040));
+
+        function animate() {
+            requestAnimationFrame(animate);
+            stars.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+            earthMesh.rotation.y += 0.005;
+            earthMesh.rotation.x += 0.002;
+            heroRenderer.render(heroScene, heroCamera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+    </script>
+</body>
+</html>
